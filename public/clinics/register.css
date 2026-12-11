@@ -1,0 +1,25 @@
+body.cl{background:
+  radial-gradient(600px 400px at 0% 0%,#5eead466,transparent 60%),
+  radial-gradient(600px 420px at 100% 10%,#38bdf866,transparent 60%),
+  radial-gradient(600px 500px at 50% 110%,#a7f3d055,transparent 60%),#effcf8!important}
+.cl .orb.a{background:#14b8a6}.cl .orb.b{background:#0ea5e9}
+.cl .hero-card,.cl .sheet-head{background:linear-gradient(135deg,#0d9488,#10b981 55%,#0ea5e9)}
+.cl .hero-card{box-shadow:0 28px 50px -22px #0d9488aa}
+.cl .btn-white{color:#0d9488}
+.cl .fl input:not([type=radio]):focus,.cl .fl select:focus,.cl .fl textarea:focus{border-color:#10b981;box-shadow:0 0 0 4px #10b98122}
+.cl .phone b{background:#e6fbf4;color:#0f766e}
+.cl .chips input:checked+i{background:linear-gradient(135deg,#0d9488,#10b981);box-shadow:0 10px 18px -10px #0d9488}
+.cl .big{background:linear-gradient(90deg,#0d9488,#0ea5e9);-webkit-background-clip:text;background-clip:text}
+.fl select,.fl textarea{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;background:#f6fffb;color:var(--ink);outline:none;font-family:inherit;resize:none}
+.cl .tick circle{fill:#10b981}
+.tok{align-items:center}
+.tokbox{min-width:112px;text-align:center;border-radius:24px;padding:14px 10px;color:#fff;background:linear-gradient(135deg,#0d9488,#0ea5e9);box-shadow:0 18px 30px -16px #0d9488}
+.tokbox small{display:block;font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.9}
+.tokbox b{display:block;font-size:52px;line-height:1.05;font-weight:800}
+.ahead{margin:10px 0 2px;font-size:18px;font-weight:800;color:var(--ink)}
+.ss{font-size:13px;color:var(--muted);line-height:1.5;margin:2px 0}
+.who2{margin:2px 0 0;font-size:17px;font-weight:800}
+.bigtoken{margin:6px 0 14px;border-radius:26px;padding:18px;color:#fff;background:linear-gradient(135deg,#0d9488,#10b981 55%,#0ea5e9);box-shadow:0 20px 34px -18px #0d9488}
+.bigtoken small{display:block;font-size:11px;letter-spacing:.16em;font-weight:800;opacity:.92}
+.bigtoken b{display:block;font-size:72px;line-height:1.05;font-weight:800}
+.cl .pill.now{background:#dbeafe!important;color:#1d4ed8!important}

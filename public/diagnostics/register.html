@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patient Check-in</title>
+<link rel="manifest" href="/diagnostics/manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/diagnostics/portal.css">
+</head>
+<body class="t-portal">
+<div class="orb a"></div><div class="orb b"></div>
+
+<main class="page">
+  <!-- Header card: always visible behind the popups -->
+  <section class="hero-card rise">
+    <div class="brandline"><span class="brand-mark">✚</span><span id="centerName" class="cname">Diagnostic Center</span></div>
+    <h1 id="hello">Welcome 👋</h1>
+    <p id="welcomeMsg">Check in once to see your reports on this phone.</p>
+    <p id="centerMeta" class="meta"></p>
+    <button id="openForm" class="btn-white hidden" type="button">Start check-in</button>
+  </section>
+
+  <!-- Portal (after check-in) -->
+  <section id="portal" class="hidden stack">
+    <div id="notifyBox" class="soft-card hidden rise">
+      <div class="bell">🔔</div>
+      <div class="grow">
+        <p id="notifyText"></p>
+        <button id="notifyBtn" class="btn hidden" type="button">Turn on report notifications</button>
+      </div>
+    </div>
+
+    <div class="soft-card rise">
+      <div class="between">
+        <h2>My reports</h2>
+        <button id="refreshBtn" class="lnk" type="button">↻ Refresh</button>
+      </div>
+      <div id="reports" class="stack tight"></div>
+    </div>
+
+    <p class="center"><button id="switchBtn" class="lnk muted" type="button">Not you? Register a different patient</button></p>
+  </section>
+</main>
+
+<!-- ===== POPUP 1: patient details ===== -->
+<div id="formModal" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet">
+    <button id="closeForm" class="x" type="button" aria-label="Close">✕</button>
+    <div class="sheet-head">
+      <div class="emoji">🩺</div>
+      <h2 id="formTitle">Patient check-in</h2>
+      <p id="formCenter" class="at"></p>
+      <p>Enter your details once. Your reports will appear on this page.</p>
+    </div>
+    <form id="registerForm" novalidate>
+      <label class="fl"><span>Full name</span>
+        <input name="name" required placeholder="e.g. Ravi Kumar" autocomplete="name" maxlength="100">
+        <em class="err" data-for="name"></em></label>
+      <label class="fl"><span>Mobile number</span>
+        <div class="phone"><b>+91</b><input name="mobile" required inputmode="tel" placeholder="10-digit mobile" autocomplete="tel" maxlength="16"></div>
+        <em class="err" data-for="mobile"></em></label>
+      <div class="two">
+        <label class="fl"><span>Age</span>
+          <input name="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Years">
+          <em class="err" data-for="age"></em></label>
+        <div class="fl"><span>Gender</span>
+          <div class="chips" id="genderChips">
+            <label><input type="radio" name="gender" value="Male"><i>Male</i></label>
+            <label><input type="radio" name="gender" value="Female"><i>Female</i></label>
+            <label><input type="radio" name="gender" value="Other"><i>Other</i></label>
+          </div>
+        </div>
+      </div>
+      <button id="submitBtn" class="btn btn-lg" type="submit">Submit &amp; check in →</button>
+      <p id="formStatus" class="status" role="status"></p>
+      <p class="fine">🔒 Your details are used only by this center to prepare your reports.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== POPUP 2: success / welcome back ===== -->
+<div id="doneModal" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="sheet center">
+    <div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+    <h2 id="doneTitle">Check-in complete</h2>
+    <p id="doneName" class="big"></p>
+    <div id="doneCard" class="idcard"></div>
+    <p id="doneMsg" class="hint"></p>
+    <button id="doneBtn" class="btn btn-lg" type="button">View my reports</button>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<script src="/diagnostics/register.js"></script>
+</body>
+</html>

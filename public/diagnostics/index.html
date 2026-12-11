@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostics | Healthcare Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/theme.css">
+<style>
+  .dshell{display:flex;min-height:100vh}
+  .dside{width:272px;flex-shrink:0;padding:26px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+  .brand{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+  .brand b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .brand small{display:block;font-size:10px;letter-spacing:.2em;color:#e9d5ffcc;margin-top:2px}
+  .dside nav{margin-top:26px;display:flex;flex-direction:column;gap:6px}
+  .sidefoot{margin-top:auto;background:#ffffff16;border:1px solid #ffffff22;border-radius:18px;padding:14px;font-size:12px;color:#f5e8ffcc;line-height:1.5}
+  .dmain{flex:1;min-width:0;padding:0 0 60px}
+  .dtop{position:sticky;top:0;z-index:20;padding:16px 34px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .dtop small{color:var(--muted);font-size:12px;font-weight:600}
+  .dtop h1{margin:2px 0 0;font-size:26px;font-weight:800;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .who{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:30px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:0 10px 20px -10px var(--g2)}
+  .who i{width:8px;height:8px;border-radius:50%;background:#bbf7d0;box-shadow:0 0 0 4px #ffffff30;animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px #ffffff00}}
+  .content{padding:28px 34px;max-width:1400px;display:flex;flex-direction:column;gap:24px}
+  .two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .hero{border-radius:28px;padding:30px 32px}
+  .hero h2{margin:8px 0 8px;font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;max-width:560px;line-height:1.15}
+  .hero p{margin:0;max-width:520px;font-size:14px;line-height:1.6}
+  .hero .tag{font-size:11px;font-weight:800;letter-spacing:.2em;opacity:.9}
+  .list{display:flex;flex-direction:column;gap:9px;margin-top:16px;max-height:420px;overflow:auto;padding-right:4px}
+  .qrbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .qrframe{padding:12px;border-radius:26px;background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));box-shadow:var(--shadow-lg)}
+  .qrframe img{display:block;width:176px;height:176px;border-radius:16px;background:#fff}
+  .qrinfo{flex:1;min-width:210px}
+  .warn{margin-top:10px;padding:11px 13px;border-radius:14px;font-size:12px;line-height:1.5;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;display:none}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .msg{font-size:13px;margin-top:12px;font-weight:600}
+  .ok{color:#047857}.bad{color:#e11d48}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  @media(max-width:900px){.dshell{flex-direction:column}.dside{width:100%;height:auto;position:relative;padding:18px}.dside nav{flex-direction:row;flex-wrap:wrap;margin-top:14px}.nav{width:auto!important;padding:9px 12px}.sidefoot{display:none}.dtop,.content{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body class="t-diag">
+<div class="dshell">
+  <aside class="dside">
+    <div class="brand"><div class="brand-mark">✚</div><div><b>MedCore</b><small>DIAGNOSTICS CENTER</small></div></div>
+    <a href="/">← All modules</a>
+    <nav id="sideNav">
+      <a class="nav active" href="#overview"><span class="ico">◎</span>Overview</a>
+      <a class="nav" href="#patients"><span class="ico">♙</span>Patients</a>
+      <a class="nav" href="#tests"><span class="ico">⚗</span>Test Catalogue</a>
+      <a class="nav" href="#upload"><span class="ico">⬆</span>Upload Report</a>
+      <a class="nav" href="#qr"><span class="ico">▦</span>Patient QR</a>
+    </nav>
+    <div class="sidefoot">📱 Patients scan the QR, a popup asks for their details, and their reports show up on their phone.</div>
+  </aside>
+
+  <main class="dmain">
+    <header class="dtop">
+      <div>
+        <small>Workspace / Diagnostics</small>
+        <h1 id="centerTitle">Diagnostics dashboard</h1>
+      </div>
+      <span class="who"><i></i>Center admin</span>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <span class="tag">DIAGNOSTICS OVERVIEW</span>
+        <h2>From sample to report — one scan away.</h2>
+        <p>Patients check in with a QR code, you upload their reports, and they get a notification on their phone.</p>
+      </section>
+
+      <section id="overview" class="stats">
+        <div class="stat"><small>Registered patients</small><b id="patientCount">—</b></div>
+        <div class="stat"><small>Registered via QR</small><b id="qrPatientCount">—</b></div>
+        <div class="stat"><small>Reports uploaded</small><b id="reportCount">—</b></div>
+        <div class="stat"><small>Active tests</small><b id="testCount">—</b></div>
+      </section>
+
+      <section class="dcard">
+        <h2>Diagnostic center profile</h2>
+        <p id="centerHint" class="sub"></p>
+        <form id="centerForm" class="fgrid">
+          <input name="name" required placeholder="Center name">
+          <input name="registrationNumber" placeholder="Registration number">
+          <input name="phone" placeholder="Contact number">
+          <input name="email" type="email" placeholder="Email">
+          <input name="address" placeholder="Full address" class="wide">
+          <button class="primary wide">Save center profile</button>
+        </form>
+        <p id="centerMsg" class="msg"></p>
+      </section>
+
+      <section class="two">
+        <div id="tests" class="dcard">
+          <h2>Test catalogue</h2>
+          <p class="sub">Add the tests your center offers.</p>
+          <form id="testForm" class="fgrid">
+            <input name="name" required placeholder="Test name e.g. CBC">
+            <select name="category" id="testCategory"></select>
+            <input name="description" placeholder="Description (optional)" class="wide">
+            <button class="primary wide">+ Add test</button>
+          </form>
+          <div id="testList" class="list"></div>
+        </div>
+
+        <div id="upload" class="dcard">
+          <h2>Upload diagnostic report</h2>
+          <p class="sub">The patient is notified as soon as it is saved.</p>
+          <form id="reportForm" class="stack">
+            <input id="patientSearch" placeholder="Search patient by name or mobile" autocomplete="off">
+            <select name="patientId" id="patientSelect" required><option value="">Select patient</option></select>
+            <select name="testId" id="testSelect"><option value="">Select report type / test</option></select>
+            <input name="testName" placeholder="Or type report name">
+            <input type="file" name="report" accept=".pdf,.jpg,.jpeg,.png" required>
+            <p class="hint" style="margin:0">PDF / JPG / PNG · Maximum 15 MB</p>
+            <button id="uploadBtn" class="primary">Upload report &amp; notify patient</button>
+          </form>
+          <div id="reportMessage" class="msg"></div>
+        </div>
+
+        <div id="patients" class="dcard">
+          <h2>Patient register</h2>
+          <p class="sub">Add a patient at the desk, or let them self check-in via QR.</p>
+          <form id="patientForm" class="fgrid">
+            <input name="name" required placeholder="Patient full name">
+            <input name="mobile" required inputmode="tel" placeholder="Mobile number">
+            <input name="age" type="number" min="0" max="120" placeholder="Age">
+            <select name="gender" id="patientGender"></select>
+            <button class="primary wide">Register patient</button>
+          </form>
+          <input id="listSearch" placeholder="Search registered patients" autocomplete="off" style="margin-top:18px">
+          <p id="patientTotal" class="hint" style="margin:8px 0 0"></p>
+          <div id="patientList" class="list"></div>
+        </div>
+
+        <div id="qr" class="dcard">
+          <h2>Patient self check-in QR</h2>
+          <p class="sub">Saved permanently. It changes only when you press Regenerate.</p>
+          <div class="qrbox">
+            <div class="qrframe"><img id="qrImage" alt="Patient registration QR"></div>
+            <div class="qrinfo">
+              <p id="qrUrl" class="hint" style="word-break:break-all;margin:0"></p>
+              <p id="qrNote" class="hint" style="margin:6px 0 0"></p>
+              <div id="qrWarn" class="warn"></div>
+              <div class="btnrow">
+                <button id="printQr" class="primary">🖨 Print QR</button>
+                <a id="testScan" class="btn-ghost" href="/diagnostics/register" target="_blank" rel="noopener">👁 Preview patient popup</a>
+                <button id="regenQr" class="btn-ghost">↻ Regenerate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dcard">
+        <h2>Recent reports</h2>
+        <p class="sub">Latest uploads and whether the patient was notified.</p>
+        <div id="reportsList" class="list" style="max-height:none"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toastBox" class="toast"></div>
+<script src="/diagnostics/app.js"></script>
+</body>
+</html>

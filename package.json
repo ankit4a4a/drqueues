@@ -1,0 +1,20 @@
+{
+  "name": "healthcare-suite",
+  "version": "3.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "MODE=db node test/run.js && MODE=cloud node test/run.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.5.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.4",
+    "web-push": "^3.6.7"
+  }
+}

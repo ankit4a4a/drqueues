@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clinic check-in</title>
+<meta name="theme-color" content="#0d9488">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/diagnostics/portal.css">
+<link rel="stylesheet" href="/clinics/register.css">
+</head>
+<body class="t-clinic cl">
+<div class="orb a"></div><div class="orb b"></div>
+
+<main class="page">
+  <section class="hero-card rise">
+    <div class="brandline"><span class="brand-mark">✚</span><span id="clinicName" class="cname">Clinic</span></div>
+    <h1 id="hello">Welcome 👋</h1>
+    <p id="welcomeMsg">Check in from your phone and get your token for today's queue.</p>
+    <button id="openForm" class="btn-white hidden" type="button">Get my token</button>
+  </section>
+
+  <!-- live token card -->
+  <section id="tokenCard" class="hidden stack">
+    <div class="soft-card tok rise">
+      <div class="tokbox"><small>YOUR TOKEN</small><b id="tokNum">–</b></div>
+      <div class="grow">
+        <span id="tokStatus" class="pill">Waiting</span>
+        <p id="tokAhead" class="ahead"></p>
+        <p id="tokDoctor" class="ss"></p>
+      </div>
+    </div>
+    <div class="soft-card rise">
+      <div class="grow">
+        <p class="ss" style="margin:0">Patient</p>
+        <p id="tokPatient" class="who2"></p>
+        <p class="ss" style="margin:10px 0 0">This page updates by itself. Keep it open and listen for your number.</p>
+      </div>
+    </div>
+    <div class="between" style="justify-content:center;gap:18px">
+      <button id="refreshBtn" class="lnk" type="button">↻ Refresh</button>
+      <button id="anotherBtn" class="lnk muted" type="button">Get a token for someone else</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== POPUP 1: details ===== -->
+<div id="formModal" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet">
+    <button id="closeForm" class="x" type="button" aria-label="Close">✕</button>
+    <div class="sheet-head">
+      <div class="emoji">🏥</div>
+      <h2 id="formTitle">Patient check-in</h2>
+      <p id="formClinic" class="at"></p>
+      <p>Fill your details and get your token instantly.</p>
+    </div>
+    <form id="checkinForm" novalidate>
+      <label class="fl"><span>Full name</span>
+        <input name="name" required placeholder="e.g. Ravi Kumar" autocomplete="name" maxlength="100">
+        <em class="err" data-for="name"></em></label>
+      <label class="fl"><span>Mobile number</span>
+        <div class="phone"><b>+91</b><input name="phone" required inputmode="tel" placeholder="10-digit mobile" autocomplete="tel" maxlength="16"></div>
+        <em class="err" data-for="phone"></em></label>
+      <div class="two">
+        <label class="fl"><span>Age</span>
+          <input name="age" type="number" min="0" max="120" inputmode="numeric" placeholder="Years">
+          <em class="err" data-for="age"></em></label>
+        <div class="fl"><span>Gender</span>
+          <div class="chips">
+            <label><input type="radio" name="gender" value="Male"><i>Male</i></label>
+            <label><input type="radio" name="gender" value="Female"><i>Female</i></label>
+            <label><input type="radio" name="gender" value="Other"><i>Other</i></label>
+          </div>
+          <em class="err" data-for="gender"></em>
+        </div>
+      </div>
+      <label class="fl"><span>Doctor</span>
+        <select name="doctorId" id="doctorSel"><option value="">Any available doctor</option></select></label>
+      <label class="fl"><span>What is the problem? (optional)</span>
+        <textarea name="complaint" rows="2" maxlength="500" placeholder="e.g. fever since 2 days"></textarea></label>
+      <button id="submitBtn" class="btn btn-lg" type="submit">Get my token →</button>
+      <p id="formStatus" class="status" role="status"></p>
+      <p class="fine">🔒 Your details are used only by this clinic.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== POPUP 2: token ===== -->
+<div id="doneModal" class="sheet-bg hidden" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="sheet center">
+    <div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+    <h2 id="doneTitle">You are checked in</h2>
+    <p id="doneName" class="big"></p>
+    <div class="bigtoken"><small>YOUR TOKEN NUMBER</small><b id="doneToken">–</b></div>
+    <p id="doneInfo" class="hint"></p>
+    <button id="doneBtn" class="btn btn-lg" type="button">Track my token</button>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<script src="/clinics/register.js"></script>
+</body>
+</html>

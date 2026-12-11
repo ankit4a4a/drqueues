@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostic Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/diagnostics/portal.css">
+<style>
+  .doc{border-radius:30px;background:#fff;box-shadow:0 30px 60px -28px #5b21b6aa;overflow:hidden}
+  .doc-head{padding:26px 24px;color:#fff;background:linear-gradient(135deg,#7c3aed,#d946ef 55%,#f97316);position:relative;overflow:hidden}
+  .doc-head::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:#ffffff2e}
+  .doc-head small{font-weight:800;letter-spacing:.16em;font-size:11px;position:relative;z-index:1}
+  .doc-head h1{margin:8px 0 0;font-size:28px;font-weight:800;position:relative;z-index:1}
+  #details{padding:22px 24px 26px;color:var(--ink2);font-size:15px}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .kv span{color:var(--muted);font-weight:600;font-size:13px}.kv b{color:var(--ink);text-align:right;word-break:break-word}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .actions a{flex:1;min-width:130px;text-decoration:none}
+  .note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+</style>
+</head>
+<body class="t-portal">
+<div class="orb a"></div><div class="orb b"></div>
+<main class="page">
+  <div class="doc rise">
+    <div class="doc-head"><small>DIAGNOSTIC CENTER</small><h1>Your report</h1></div>
+    <div id="details">Loading report details…</div>
+  </div>
+</main>
+<script src="/diagnostics/report.js"></script>
+</body>
+</html>
